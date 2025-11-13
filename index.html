@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branched Search Engine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌳 Branched Search Engine</h1>
+            <div class="header-controls">
+                <button id="resetBtn" class="btn btn-secondary">Reset Tree</button>
+                <button id="settingsBtn" class="btn btn-secondary">⚙️ Settings</button>
+            </div>
+        </header>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button class="close-btn" id="closeSettings">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="apiKeyInput">Gemini API Key:</label>
+                        <input type="password" id="apiKeyInput" placeholder="Enter your Gemini API key" />
+                        <small>Get your API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="modelSelect">Model:</label>
+                        <select id="modelSelect">
+                            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                            <option value="gemini-1.5-flash-8b">Gemini 1.5 Flash-8B</option>
+                            <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="saveSettings" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Whiteboard Canvas -->
+            <div class="canvas-container">
+                <canvas id="whiteboard"></canvas>
+                <div class="canvas-controls">
+                    <button id="zoomIn" class="btn btn-icon">+</button>
+                    <button id="zoomOut" class="btn btn-icon">−</button>
+                    <button id="resetView" class="btn btn-icon">⊙</button>
+                    <button id="fitView" class="btn btn-icon">⤢</button>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="current-node-info">
+                    <h3>Current Node</h3>
+                    <div id="nodeInfo" class="node-info">
+                        <p class="info-text">Select or create a node to begin</p>
+                    </div>
+                </div>
+
+                <div class="context-display">
+                    <h3>Context Chain</h3>
+                    <div id="contextChain" class="context-chain">
+                        <p class="info-text">No context yet</p>
+                    </div>
+                </div>
+
+                <div class="query-section">
+                    <h3>Search Query</h3>
+                    <textarea
+                        id="queryInput"
+                        placeholder="Enter your search query or question..."
+                        rows="4"
+                    ></textarea>
+                    <div class="query-actions">
+                        <button id="searchBtn" class="btn btn-primary">
+                            <span id="searchBtnText">🔍 Search</span>
+                            <span id="searchBtnLoader" class="loader" style="display: none;"></span>
+                        </button>
+                        <button id="branchBtn" class="btn btn-secondary" disabled>
+                            🌿 Branch from Selected
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node Detail Modal -->
+        <div id="nodeDetailModal" class="modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h2>Node Details</h2>
+                    <button class="close-btn" id="closeNodeDetail">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="nodeDetailContent">
+                        <div class="detail-section">
+                            <h3>Query</h3>
+                            <div id="detailQuery" class="detail-query"></div>
+                        </div>
+                        <div class="detail-section">
+                            <h3>Response</h3>
+                            <div id="detailResponse" class="detail-response"></div>
+                        </div>
+                        <div class="detail-section">
+                            <h3>Context</h3>
+                            <div id="detailContext" class="detail-context"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="branchFromDetail" class="btn btn-primary">🌿 Branch from Here</button>
+                    <button id="deleteNode" class="btn btn-danger">🗑️ Delete Node</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="tree.js"></script>
+    <script src="canvas.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
